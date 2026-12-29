@@ -76,7 +76,7 @@
     bar.setAttribute('role', 'status');
     bar.textContent = BANNER_TEXT;
     bar.style.cssText = [
-      'position:sticky', 'top:0', 'z-index:2147483000',
+      'position:relative', 'top:auto', 'z-index:2147483000',
       'display:block', 'box-sizing:border-box', 'width:100%',
       'margin:0', 'padding:9px 14px',
       'background:#132649', 'color:#fff',
@@ -94,4 +94,12 @@
   } else {
     paint();
   }
+
+  /* الصفحة تفتح من أولها، عشان الهيدر يبان (من غير ما نغيّر حاجة في المتصفح) */
+  try {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.addEventListener('load', function () {
+      if (!location.hash) window.scrollTo(0, 0);
+    });
+  } catch (e) {}
 })();
